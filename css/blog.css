@@ -1,0 +1,17 @@
+/* The research blog on the home page: its paintings side by side, after the research. Same night, same type and same margins as the site. */
+main>section.blog{background:var(--night);color:var(--cream);overflow:clip}
+main>section.blog>h2{font:300 clamp(40px,4.4vw,68px)/1 var(--disp);letter-spacing:-.012em;padding:0;border:0;margin:0 auto;max-width:1560px;color:inherit}
+.blog ul{list-style:none;margin:0;padding:0}.blog h3{font-family:var(--disp);font-weight:400;letter-spacing:-.012em;margin:0;text-wrap:balance}.blog p{color:#b9c0e4;margin:0}.blog a{text-decoration:none;color:inherit}.blog a:hover h3,.blog h3 a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:1px;text-underline-offset:6px}
+.blog .pic{position:relative;background:#101a4c center/cover no-repeat;overflow:hidden}.blog canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.blog canvas.on{opacity:1}
+.pic.aurora{background-image:url(../media/q-aurora.jpg)}.pic.jupiter{background-image:url(../media/q-jupiter.jpg)}.pic.embers{background-image:url(../media/q-galaxy.jpg)}
+.blog+.end,main:has(.blog)+.end{border-top:1px solid #3a4488}
+
+/* on a phone the paintings slide under the finger */
+.galerie{padding:54px 0 58px}main>section.galerie>h2{padding:0 22px;margin-bottom:26px}
+.galerie ul{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:0 22px;scrollbar-width:none;overscroll-behavior-x:contain}.galerie ul::-webkit-scrollbar{display:none}
+.galerie li{flex:0 0 min(74vw,320px);scroll-snap-align:start}.galerie .pic{aspect-ratio:4/5}.galerie h3{font-size:30px;line-height:1.08;margin:16px 0 7px}.galerie p{font-size:16px;line-height:1.4}
+
+@media(min-width:821px){
+main>section.blog>h2{padding-left:var(--m)!important;padding-right:var(--m)!important}
+.galerie{padding:clamp(56px,8vw,120px) 0 clamp(56px,7vw,104px)}main>section.galerie>h2{margin-bottom:clamp(26px,3vw,48px)}.galerie ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,52px);max-width:1560px;margin:0 auto;padding:0 var(--m);overflow:visible}.galerie h3{font-size:clamp(30px,2.7vw,40px);margin-top:22px}.galerie p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.blog canvas{transition:none}}

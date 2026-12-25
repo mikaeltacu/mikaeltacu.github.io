@@ -1,0 +1,20 @@
+/* One wave, three electrons. The height is the energy of an electron in the wave; each one obeys x'' = -a k sin k(x - ct), solved as it plays.
+   Row 0 starts much slower than the wave, row 1 a little slower, row 2 much faster. */
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+const C = Object.fromEntries(Object.entries({ night: '#101a4c', deep: '#0c1236', foam: '#fcf7d6', foam2: '#a9e0e6', teal: '#3f9d9a', teal2: '#2b7f96', blue: '#2f5aa8', blue2: '#24408c', violet: '#4a3f9a', hot: '#ff7a55', hot2: '#ffb45c', cold: '#c9d6ff', cold2: '#8fa8ee' }).map(([k, v]) => [k, rgb(v)]));
+export function surf(cv, { keep = false } = {}) {
+  const P = painter(cv, { keep }); if (!P) return null; const r = random(33); let W, H, u, row, L, k, c, a, t = 0, back, sea, dots = new Strokes(3 * 40), pts = [], X = [], V = [], trail = [[], [], []], tick = 0, h;
+  const hill = x => h * Math.cos(k * (x - c * t));                                        // y runs downwards: trough at k(x - ct) = 0, crest at pi
+  const reset = () => { t = 0; const start = [.42, .30, .10]; X = start.map(q => q * W); X[1] = -.16 * L + L * Math.ceil(.12 * W / L); V = [.10 * c, .66 * c, 1.95 * c]; trail = [[], [], []]; };
+  const lay = (w, H1) => { W = w; H = H1; row = H / 3; u = Math.min(1.5, W / 380); L = W / Math.max(1.5, Math.round(W / (225 * u))); k = 2 * Math.PI / L; c = L * .30; a = (.36 * c) ** 2; h = Math.min(row * .17, 26 * u); const n = Math.round(900 * W / 380 / u); sea = new Strokes(3 * n); pts = Array.from({ length: 3 * n }, (_, i) => [i % 3, r() * (W + 80) - 40, r() ** 1.35, r(), r(), r()]);
+    back = new Strokes(Math.round(1500 * W * H / (380 * 390) / u / u)); for (let i = 0; i < back.max; i++) { const x = r() * (W + 40) - 20, y = r() * H, v = r(), one = mix3(rgb('#121c56'), rgb(v < .15 ? '#33308a' : '#0f1744'), .6); back.put(x, y, .12 * (r() - .5), 0, u * (18 + 20 * r()), u * (4.5 + 4 * r()), 1, r() * 97, one, mix3(one, C.deep, .35)); } P.bake(C.night, back); reset(); };
+  const base = j => row * (j + .575);
+  const frame = dt => { const n = Math.max(1, Math.round(dt / .008)), s = dt / n; for (let q = 0; q < n && dt > 0; q++) { t += s; for (let j = 0; j < 3; j++) { V[j] -= a * k * Math.sin(k * (X[j] - c * t)) * s; X[j] += V[j] * s; } } tick += dt;
+    if (tick > .11) { tick = 0; for (let j = 0; j < 3; j++) { trail[j].push([X[j], base(j) + hill(X[j])]); if (trail[j].length > 26) trail[j].shift(); } }
+    const span = W + 80; sea.n = pts.length; for (let i = 0; i < pts.length; i++) { const [j, x0, d, v1, v2, v3] = pts[i], x = ((x0 + c * t + 40) % span + span) % span - 40, depth = d * row * .40, fade = Math.exp(-depth / (26 * u)), y = base(j) + hill(x) * (.25 + .75 * fade) + depth + u * 3, sl = Math.atan(-h * k * Math.sin(k * (x - c * t)) * (.25 + .75 * fade)), up = .5 - .5 * Math.cos(k * (x - c * t)), q = d;
+      let one = q < .07 ? mix3(C.foam2, C.foam, .25 + .75 * up * v1) : q < .30 ? mix3(C.teal, C.foam2, .35 * v1 * up) : q < .62 ? mix3(C.teal2, C.blue, v1) : mix3(C.blue2, C.violet, v1), two = q < .07 ? C.foam2 : q < .30 ? C.teal2 : q < .62 ? C.blue : C.night; if (q > .55) { const f = (q - .55) / .45; one = mix3(one, C.night, .85 * f); two = mix3(two, C.night, .8 * f); }
+      sea.put(x, y, sl, 0, u * (13 + 13 * v2), u * (3.2 + 3.4 * v3) * (q < .07 ? .8 : 1), 1, 97 * v3, one, two, i); }
+    dots.n = 0; const wrap = x => ((x + 30) % (W + 60) + W + 60) % (W + 60) - 30; for (let j = 0; j < 3; j++) { const hot = j === 1, A = hot ? C.hot : C.cold, B = mix3(A, hot ? C.hot2 : C.cold2, .45); trail[j].forEach((p, i) => { const f = (i + 1) / trail[j].length; dots.put(wrap(p[0]), p[1] - 7 * u, 0, 0, u * (2.2 + 3.6 * f), u * (2.2 + 3.6 * f), .12 + .55 * f * f, i, A, B); }); dots.put(wrap(X[j]), base(j) + hill(X[j]) - 9 * u, 0, 0, u * 17, u * 17, 1, 3 + j, A, B); }
+    P.draw([sea, true], [dots, true]); };
+  play(cv, P, lay, frame); return { frame, reset, get s() { return { t, X: [...X], V: V.map(v => v / c), c, L, W }; }, step(s) { for (let i = 0; i < Math.round(s * 30); i++) frame(1 / 30); } };
+}
