@@ -69,3 +69,9 @@ body{font-size:20px;line-height:1.6}
 .part{max-width:1240px;margin:0 auto;padding:110px var(--m) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(500px,44vw));gap:0 64px;align-items:start}.part .a{order:0;max-width:none;margin:0;padding:0;position:sticky;top:30vh}.fig{max-width:none}.labels,.rows,.age{font-size:16.5px}
 .after{padding-top:110px}.after>*{max-width:760px}}
 @media(prefers-reduced-motion:reduce){canvas{transition:none}}
+
+/* under the paintings, the detail, one step further at each paragraph */
+.deep{padding:84px var(--m) 0}.deep h2{font:300 clamp(38px,10.5vw,52px)/1.02 var(--disp);letter-spacing:-.025em;margin:0 0 .1em}
+.deep h3{font:300 27px/1.15 var(--disp);letter-spacing:-.01em;margin:1.45em 0 .5em}.deep .eq{margin:2px 0 14px}.deep+.after{padding-top:44px}.nb{white-space:nowrap}
+@media(min-width:600px){.deep{max-width:min(600px,100% - 2*var(--m));margin:0 auto;padding-left:0;padding-right:0}}
+@media(min-width:1000px){.deep{max-width:1240px;padding:120px var(--m) 0}.deep>*{max-width:760px}.deep h3{font-size:30px}.deep+.after{padding-top:56px}}
