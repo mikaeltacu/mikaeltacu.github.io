@@ -1,6 +1,6 @@
 /* Hydrogen, from the clouds down to the metal. Above, each molecule keeps its two electrons, which turn around its own two nuclei.
    Below, the nuclei are so close that the electrons belong to nobody and run across. The picture is a cut, deeper is lower. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const C = Object.fromEntries(Object.entries({ night: '#101a4c', deep: '#0c1236', halo: '#8fdcec', halo2: '#4fa3c4', halo3: '#2f6fa8', cream: '#fff6dc', gold: '#ffd783', gold2: '#ffb250', coral: '#ff7d4d', wine: '#7c3357', plum: '#43285f' }).map(([k, v]) => [k, rgb(v)]));
 const GAP = 74, TIGHT = 25;                                                    // distance between neighbours, above and below

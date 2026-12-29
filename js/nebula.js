@@ -1,5 +1,5 @@
 /* The end of a star like the Sun: its outer layers go out in rings of glowing gas, blue-green near, orange far, and a small white star stays in the middle. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const R1 = new Float32Array(1024), rr = random(87); for (let i = 0; i < 1024; i++) R1[i] = rr(); const wob = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return R1[i & 1023] * (1 - u) + R1[(i + 1) & 1023] * u; };
 const loop = (a, k, s) => { const w = (a / 6.2832 + 1) % 1; return wob(w * k + s) * (1 - smooth(.86, 1, w)) + wob((w - 1) * k + s) * smooth(.86, 1, w); };       // noise round a circle, without a seam

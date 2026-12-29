@@ -1,0 +1,37 @@
+/* The sea at sunrise. A swell covers the water, E = A exp(-g t) cos(k x - w t), and fades until the reflection of the sun is whole again; then another one comes.
+   The water reflects the sky: a stroke takes the colour of the sky at the height where its slope sends the eye. A touch sends out a ring, which fades too. */
+import { painter, play, wash, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
+const C = Object.fromEntries(Object.entries({ top: '#16206a', high: '#24408c', teal: '#3b7f9c', mist: '#86a9b8', rose: '#d99a94', peach: '#f3b98c', gold: '#ffd98a', sun: '#ff7a3c', sun2: '#ffb04e', deep: '#101a4c', dark: '#14245a', ink: '#0f1a45', water: '#23508a', crest: '#a9c9cc', trough: '#152f6b' }).map(([k, v]) => [k, rgb(v)]));
+const SKY = [[0, C.gold], [.05, C.peach], [.16, C.rose], [.30, C.mist], [.50, C.teal], [.74, C.high], [1, C.top]];
+const sky = e => { e = Math.max(0, Math.min(1, e)); let i = 1; while (SKY[i][0] < e) i++; const [a, A] = SKY[i - 1], [b, B] = SKY[i]; return mix3(A, B, (e - a) / (b - a)); };
+/* calm water: the mirror of the sky, darker towards the viewer */
+const calm = s => mix3(sky(.10 + .62 * s ** .7), C.water, .30 + .32 * s);
+export function swell(cv, { keep = false, touch = false } = {}) {
+  const P = painter(cv, { keep }); if (!P) return null; const r = random(21), smooth = x => (x = Math.max(0, Math.min(1, x)), x * x * (3 - 2 * x)); let W, H, u, hor, xs, ys, t = 2.2, back, sea, boat = new Strokes(40), S = [], rings = [], bx, bs;
+  const depth = s => 1 / (s + .16), G = .20, TURN = 17, K = 9.5, WAVE = 2.7;
+  /* height and slope of the water at x (from the middle, in widths of the sea) and depth z */
+  const water = (X, z) => { const T = t % TURN, A = smooth(T / 1.3) * Math.exp(-G * Math.max(0, T - 1.3)), a = K * z + .55 * X + .45 * Math.sin(2.3 * X + .8) + .35 * Math.sin(5.1 * X - .5 * z) + WAVE * t, b = K * 1.63 * z - 1.1 * X + WAVE * 1.28 * t + 1.7; let h = A * (Math.cos(a) + .42 * Math.cos(b)), sz = -A * (Math.sin(a) + .42 * 1.3 * Math.sin(b)), sx = -A * (.12 * Math.sin(a) - .16 * Math.sin(b));
+    for (const g of rings) { const dx = X - g.x, dz = (z - g.z) * 1.5, d = Math.hypot(dx, dz) + 1e-3, q = d - .62 * g.t, e = Math.exp(-q * q * 9) * Math.exp(-.55 * g.t) * 1.5 * smooth(g.t * 5), f = 17 * q; h += e * Math.cos(f); sz -= e * Math.sin(f) * dz / d * 1.5; sx -= e * Math.sin(f) * dx / d * 1.5; } return [h, sz, sx]; };
+  const lay = (w, h) => { W = w; H = h; u = Math.min(1.7, Math.max(.8, Math.min(W / 390, H / 400))); hor = H * .43; xs = W * (W > 700 ? .60 : .64); ys = hor - Math.min(H * .155, 86 * u); bx = W * (W > 700 ? .43 : .30); bs = .40;
+    const n = Math.round(1.5 * W * hor / (62 * u * u)); back = new Strokes(n + 900); const R = 25 * u, first = wash(W, H, u, r, (x, y) => { const top = y < hor; let c = top ? sky((hor - y) / hor) : calm((y - hor) / (H - hor)); if (top) c = mix3(c, C.sun2, .5 * Math.exp(-Math.hypot(x - xs, y - ys) / (72 * u))); return [c, mix3(c, C.teal, .2)]; });
+    for (let i = 0; i < n; i++) { const q = i / n, x = r() * (W + 40) - 20, y = hor * (1.04 * r() - .02), e = (hor - y) / hor, d = Math.hypot(x - xs, (y - ys) * 1.15), glow = Math.exp(-d / (72 * u)), band = .5 + .5 * Math.sin(e * 15 + 1.7 * Math.sin(x / W * 5 + 1) + x / W * 2.2); let c = sky(e * .96 + .10 * (r() - .5) + .05 * (band - .5)); if (e > .16 && band > .72 && r() < .55) c = mix3(c, r() < .5 ? C.rose : C.mist, .34 * (1 - e)); c = mix3(c, r() < .5 ? C.sun2 : C.gold, .62 * glow);
+      const a = d < 100 * u ? Math.atan2(y - ys, x - xs) + Math.PI / 2 : 0, near = Math.exp(-d / (46 * u)); back.put(x, y, near * a + (1 - near) * (-.10 + .22 * (r() - .5) + .16 * Math.sin(x / W * 4 + e * 6)), 0, u * (16 + 20 * r()), u * (4.2 + 4.2 * r()), 1, r() * 97, c, mix3(c, r() < .5 ? C.mist : C.top, .16)); }
+    back.put(xs, ys, 0, 0, R * 1.05, R * .95, 1, 5, C.sun, C.sun2);
+    for (let i = 0; i < 120; i++) { const a = r() * 7, q = (.35 + .65 * Math.sqrt(r())) * R * .74; back.put(xs + q * Math.cos(a), ys + q * Math.sin(a), a + 1.57, .03 / u, u * (9 + 8 * r()), u * (4.5 + 3 * r()), 1, r() * 97, mix3(C.sun, C.sun2, .55 * r()), C.sun2); }
+    /* the harbour in the mist: masts, chimneys and their smoke */
+    for (let i = 0; i < 34 * Math.max(1, W / 700); i++) { const x = W * r(), f = Math.abs(x - xs) < 46 * u ? .3 : 1, tall = u * (8 + 34 * r() * r()) * f, c = mix3(C.teal, C.high, .3 + .6 * r()); back.put(x, hor - tall / 2 + 2, 1.57 + .05 * (r() - .5), 0, tall + 6, u * (1.5 + 1.6 * r()), .75, r() * 97, c, C.teal); if (r() < .6) back.put(x + u * 7 * (r() - .5), hor - 3 * u, 0, 0, u * (16 + 22 * r()), u * (5 + 4 * r()), .85, r() * 97, c, C.mist); }
+    for (let i = 0; i < 90; i++) { const x = r() * W, c = mix3(C.teal, C.rose, .5 * r()); back.put(x, hor - u * 2 * r(), .02 * (r() - .5), 0, u * (22 + 26 * r()), u * (3.5 + 3 * r()), .8, r() * 97, c, C.mist); }
+    P.bake(C.deep, first, back);
+    const m = Math.min(4200, Math.round(1.55 * W * (H - hor) / (58 * u * u))); sea = new Strokes(m); S = Array.from({ length: m }, () => { const s = r() ** .92; return [r() * 1.12 - .06, s, r(), r(), r(), r()]; }).sort((a, b) => a[1] - b[1]); };
+  const frame = dt => { t += dt; rings = rings.filter(g => (g.t += dt) < 8); const D = H - hor;
+    for (let i = 0; i < S.length; i++) { const [X, s, v, v1, v2, v3] = S[i], z = depth(s), px = (X - .5) * W, [h, sz, sx] = water(px / W * z * 1.2, z), soft = Math.min(1, s * 5 + .15), x = X * W, y = hor + D * s - h * D * .034 * (.25 + 1.05 * s) * soft, rip = v - .5 + .35 * Math.sin(t * (.8 + v2) + 40 * v1);
+      const lit = Math.max(-1, Math.min(1, -sz * 1.15)) * soft; let c = mix3(calm(Math.max(0, Math.min(1, s + .10 * rip))), rip > 0 ? C.crest : C.trough, .16 + .22 * Math.abs(rip)); c = lit > 0 ? mix3(c, v1 < .38 ? C.rose : C.crest, .72 * lit) : mix3(c, C.trough, -.80 * lit); let c2 = mix3(c, C.crest, .22);
+      const wide = u * (10 + 32 * s) * (1 + .35 * Math.abs(h)), off = x - xs + sx * W * .16 * soft + 9 * u * rip, gl = Math.exp(-((off / wide) ** 2)) * (1.02 - .22 * s - .95 * Math.max(0, sz) * soft + .25 * v1); if (gl > .44 + .22 * v3) { c = mix3(C.sun, C.sun2, .7 * v2); c2 = v1 < .4 ? C.gold : C.sun2; }
+      sea.put(x, y, .35 * sx * soft + .05 * (v3 - .5), 0, u * (9 + 19 * v2) * (.45 + .85 * s), u * (2.2 + 5.4 * s) * (.75 + .5 * v3), 1, 97 * v1, c, c2, i); } sea.n = S.length;
+    /* a boat, two men */
+    { const s = bs, z = depth(s), [h, sz, sx] = water((bx / W - .5) * z * 1.2, z), y = hor + D * s - h * D * .034 * (.25 + 1.05 * s) - 2 * u, a = .30 * sx, k = 1.15 * u, ca = Math.cos(a), sa = Math.sin(a), at = (dx, dy, dir, len, wid, c = C.ink, c2 = C.top) => boat.put(bx + k * (dx * ca - dy * sa), y + k * (dx * sa + dy * ca), dir + a, 0, k * len, k * wid, 1, dx * 3 + 7, c, c2);
+      boat.n = 0; at(0, 1, 0, 46, 7); at(-1, -1.5, .02, 38, 5); at(-19, -3, -.35, 14, 4.5); at(19, -3, .35, 14, 4.5); at(6, -11, 1.5, 16, 6); at(6.5, -20, 0, 6.5, 6.5); at(-9, -8, 1.45, 12, 6.5); at(-9, -15, 0, 6, 6); at(13, -8, .55, 30, 1.8); at(0, 9, 0, 40, 5, C.ink, C.high); at(4, 14, 0, 26, 3.6, C.ink, C.teal); }
+    P.draw([sea, true], [boat, true]); };
+  if (touch) cv.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = Math.max(hor + (H - hor) * .06, e.clientY - b.top), z = depth((y - hor) / (H - hor)); rings.push({ x: (x / W - .5) * z * 1.2, z, t: 0 }); if (rings.length > 5) rings.shift(); wake(); });
+  const { wake } = play(cv, P, lay, frame); return { frame, set(T) { t = T; } };
+}

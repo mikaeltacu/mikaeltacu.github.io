@@ -1,7 +1,7 @@
 /* A wave that grows slowly and keeps the electrons it catches. Position across, speed upwards, seen from the wave.
    A caught electron keeps the area of its orbit, so the orbits caught first stay at the heart and each new one closes around them.
    The orbits are those of a pendulum; the area inside the edge grows like the square root of the height of the wave. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const RINGS = 44, KS = 60, FS = 72;
 /* for a pendulum of modulus m = sin(half its swing): the orbit at equal steps of time, and its area as a share of the largest one */
 const orbits = (() => { const t = [], area = []; for (let i = 0; i <= KS; i++) { const m = Math.min(.9995, Math.sin(Math.PI / 2 * i / KS)); let x = 2 * Math.asin(m), v = 0, T = 0; const dt = .0025, path = [[x, v]]; while (true) { v -= Math.sin(x) * dt; x += v * dt; T += dt; path.push([x, v]); if (x <= 0 || T > 60) break; }

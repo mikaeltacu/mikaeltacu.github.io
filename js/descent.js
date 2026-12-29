@@ -1,6 +1,6 @@
 /* The way down, seen from space: a wave born in the magnetic tail runs along the field lines, takes a few electrons with it, and they light the air.
    Heights are not to scale. Places are fractions of the picture, so the labels of the page can point at them. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const C = Object.fromEntries(Object.entries({ night: '#101a4c', deep: '#0c1236', line: '#4a5bb5', line2: '#3d4a9c', wave: '#e3e6ff', wave2: '#a9c4f6', cold: '#7f9be0', cold2: '#5f7ccc', hot: '#ff7a55', hot2: '#ffc06a', cream: '#fcf7d6', green: '#8df0a4', green2: '#3cc095', pink: '#f08fa8', violet: '#8f5cb4', blue: '#4f7fb8' }).map(([k, v]) => [k, rgb(v)]));
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const LINES = 13, STEPS = 66, RUN = 4.4, EVERY = 3.1;

@@ -1,6 +1,6 @@
 /* The Galileo probe, 7 December 1995. It hangs under its parachute and the clouds go up past it: white ammonia, brown sulphur, grey water, then the dark.
    It calls once in a while, for fifty-eight minutes. There is no ground. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const R1 = new Float32Array(4096), rr = random(71); for (let i = 0; i < 4096; i++) R1[i] = rr();
 const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), at = (a, b) => R1[(a * 57 + b * 131) & 4095]; return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v; };

@@ -1,6 +1,6 @@
 /* An aurora over a lake. The curtain is a sheet of field lines seen in true perspective from the ground, 100 km up and 200 to 1500 km away;
    its colours follow the altitude. A touch sends a wave down the nearest field lines; where it lands, the air lights up. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const FALL = 1.7, NONE = [0, 0, 0], NIGHT = [22, 32, 96], CREAM = [252, 247, 214];
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const R1 = new Float32Array(1024), rr = random(11); for (let i = 0; i < 1024; i++) R1[i] = rr();

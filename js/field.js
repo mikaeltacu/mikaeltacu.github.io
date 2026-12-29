@@ -1,7 +1,7 @@
 /* Jupiter opened. Under the clouds, the metal: its currents run round the axis, and the magnetic field they make goes out through the clouds.
    Every stroke of the sky lies along this field, that of a magnet tilted by ten degrees. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
-import { BAND, wind } from './jupiter.js?v=6468acf2';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
+import { BAND, wind } from './jupiter.js?v=553a098f';
 const RAD = Math.PI / 180, smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const NIGHT = rgb('#101a4c'), DEEP = rgb('#0b1136'), LINE = ['#eef0ff', '#b9c8ff', '#8ea6f2', '#7a7be0', '#5f58b8'].map(rgb), GOLD = ['#fff3cf', '#ffd98a', '#ffb557', '#ff8a52', '#d9603f'].map(rgb), PINK = rgb('#ff9ecb'), VIOLET = rgb('#a57bff');
 const TILT = 8 * RAD, MAG = 18 * RAD, METAL = .84, SHELLS = [1.35, 1.75, 2.3, 3.1, 4.3, 6.2];

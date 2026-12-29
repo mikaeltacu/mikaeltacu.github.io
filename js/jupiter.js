@@ -1,6 +1,6 @@
 /* Jupiter in brush strokes. Each stroke is a cloud: it stays at its latitude and moves with the wind of that latitude,
    eastward on one side of a band, westward on the other. The Red Spot turns against the clock. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const RAD = Math.PI / 180, smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const ramp = list => { const l = list.map(([y, h]) => [y, rgb(h)]); return y => { if (y <= l[0][0]) return l[0][1]; for (let i = 1; i < l.length; i++) if (y < l[i][0]) return mix3(l[i - 1][1], l[i][1], (y - l[i - 1][0]) / (l[i][0] - l[i - 1][0])); return l[l.length - 1][1]; }; };
 export const BAND = ramp([[-90, '#39478a'], [-66, '#5564a2'], [-54, '#8a8cb6'], [-45, '#cdb9b4'], [-38, '#ecdcc2'], [-33.5, '#e3c9a4'], [-31.5, '#b17a5c'], [-28, '#bf8660'], [-26, '#f5e9ce'], [-21.5, '#f2e0bd'], [-19, '#bb6a43'], [-14.5, '#9c4a33'], [-11.5, '#cf8a5b'], [-8.6, '#9f4e36'], [-6.2, '#f4d79f'], [0, '#fdf4dd'], [5.4, '#f7dfab'], [7.4, '#8d4638'], [11.5, '#a94f30'], [16, '#d0814e'], [18.4, '#f3e2c0'], [23, '#faf1da'], [25.2, '#c98d60'], [28, '#ad7056'], [31, '#eddcbf'], [38, '#dcc6ae'], [41, '#a98479'], [46, '#c4b2b0'], [53, '#868cb6'], [66, '#5161a0'], [90, '#36448a']]);

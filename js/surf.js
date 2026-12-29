@@ -1,6 +1,6 @@
 /* One wave, three electrons. The height is the energy of an electron in the wave; each one obeys x'' = -a k sin k(x - ct), solved as it plays.
    Row 0 starts much slower than the wave, row 1 a little slower, row 2 much faster. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const C = Object.fromEntries(Object.entries({ night: '#101a4c', deep: '#0c1236', foam: '#fcf7d6', foam2: '#a9e0e6', teal: '#3f9d9a', teal2: '#2b7f96', blue: '#2f5aa8', blue2: '#24408c', violet: '#4a3f9a', hot: '#ff7a55', hot2: '#ffb45c', cold: '#c9d6ff', cold2: '#8fa8ee' }).map(([k, v]) => [k, rgb(v)]));
 export function surf(cv, { keep = false } = {}) {
   const P = painter(cv, { keep }); if (!P) return null; const r = random(33); let W, H, u, row, L, k, c, a, t = 0, back, sea, dots = new Strokes(3 * 40), pts = [], X = [], V = [], trail = [[], [], []], tick = 0, h;

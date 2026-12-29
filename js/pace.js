@@ -1,7 +1,7 @@
 /* Two white dwarfs of the same age, opened. The heart is hot, and electrons carry its heat out through a layer of dense matter.
    On the left the nuclei stop them often; on the right they pass easily, so this star cools faster. The difference is made larger than it is. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
-import { HEART, GLOW } from './queue.js?v=0ece2623';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
+import { HEART, GLOW } from './queue.js?v=650a1d90';
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const NIGHT = rgb('#101a4c'), PLUM = rgb('#43285f'), WINE = rgb('#6d3158'), tri = x => { const f = ((x % 1) + 1) % 1; return f < .5 ? 4 * f - 1 : 3 - 4 * f; };
 export function pace(cv, { keep = false } = {}) {

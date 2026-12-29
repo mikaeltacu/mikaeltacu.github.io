@@ -36,6 +36,9 @@ export class Strokes {
   }
 }
 
+/* A first coat of wide strokes laid in rows, so that no ground shows between the strokes above. colour(x, y) gives one colour, or two. */
+export const wash = (W, H, u, r, colour, turn = 0) => { const gx = 24 * u, gy = 7 * u, nx = Math.ceil(W / gx) + 2, ny = Math.ceil(H / gy) + 2, S = new Strokes(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = (i - .5 + .8 * (r() - .5) + .5 * (j % 2)) * gx, y = (j - .5 + .5 * (r() - .5)) * gy, c = colour(x, Math.max(0, Math.min(H, y)), r), two = Array.isArray(c[0]); S.put(x, y, turn + .1 * (r() - .5), 0, u * (50 + 26 * r()), u * (15 + 5 * r()), 1, r() * 97, two ? c[0] : c, two ? c[1] : c); } return S; };
+
 export function painter(cv, { relief = .22, keep = false } = {}) {
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: keep, powerPreference: 'low-power' }); if (!gl) return null;
   const shader = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };

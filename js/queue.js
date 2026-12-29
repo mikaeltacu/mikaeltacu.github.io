@@ -1,6 +1,6 @@
 /* White dwarfs in the order of their age. They are born at the top, white; they sink as time passes, and cool. Nothing burns in them.
    The first of the galaxy have gone the furthest down, and below them there is nobody. x is free, y is the time since the birth. */
-import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=ea9d78ae';
+import { painter, play, Strokes, rgb, mix3, random } from './strokes.js?v=10ccf18c';
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const ramp = list => { const l = list.map(([y, h]) => [y, rgb(h)]); return y => { if (y <= l[0][0]) return l[0][1]; for (let i = 1; i < l.length; i++) if (y < l[i][0]) return mix3(l[i - 1][1], l[i][1], (y - l[i - 1][0]) / (l[i][0] - l[i - 1][0])); return l[l.length - 1][1]; }; };
 /* age in billions of years; the colours are those of the temperature, made stronger */
